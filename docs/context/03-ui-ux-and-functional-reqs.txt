@@ -1,0 +1,32 @@
+================================================================================
+REQUISITOS FUNCIONAIS E PROPOSTA DE UI/UX DO DASHBOARD REDE NAPeN
+================================================================================
+
+1. IDENTIDADE VISUAL E DESIGN SYSTEM
+- Paleta institucional inspirada na ciência/saúde e na Rede NAPeN: tons de Azul Marinho/Profundo, destaques em Ciano/Azul tecnológico, superfícies claras (Slate-50/White) para alto contraste de leitura de dados e badges semânticos para os 4 pilares (Pesquisa, Ensino, Assistência, Inovação).
+- Layout responsivo com Sidebar de filtros (retrátil no mobile) + Grid Principal de visualização.
+
+2. ESTRUTURA FUNCIONAL PROPOSTA
+A) Barra de Busca Global e Controle de Filtros:
+   - Busca textual com debounce (busca por nome do centro, sigla como LANA, instituição como UFPE/USP, cidade, nome de pesquisador ou patologia).
+   - Filtros multifacetados combináveis (Região, UF, Tipo de Centro, Pilar, Modalidade de Neuromodulação, Condição Clínica, Tipo de Acesso e Profissão).
+   - Indicador de filtros ativos + botão "Limpar Filtros" + ação de "Exportar Dados Filtrados (CSV/JSON)".
+
+B) Painel Superior de KPIs Dinâmicos (Recalculados conforme os filtros ativos):
+   - KPI 1: Total de Centros Mapeados (com proporção Públicos vs. Privados).
+   - KPI 2: Total de Pesquisadores/Profissionais Habilitados (únicos/deduplicados).
+   - KPI 3: Parque Tecnológico (Total de Equipamentos mapeados).
+   - KPI 4: Cobertura Geográfica (Total de Estados/UFs e Cidades alcançadas).
+
+C) Mapa Interativo do Brasil:
+   - Exibição geográfica dos centros por coordenadas (pins/clusters) e/ou visualização por Estado (UF).
+   - Interatividade bidirecional: clicar em um Estado filtra o dashboard; clicar em um centro no mapa abre resumo rápido com botão para abrir o detalhamento completo.
+
+D) Gráficos Analíticos Dinâmicos:
+   - Distribuição de Centros por Macrorregião/UF.
+   - Ranking de Modalidades de Neuromodulação disponíveis (ex: tDCS, rTMS, HD-tDCS).
+   - Distribuição por Pilares NAPeN e Tipo de Acesso (SUS/Pesquisa vs. Particular/Convênio).
+
+E) Diretório Detalhado em Abas + Drawer/Modal de Perfil do Centro:
+   - Abas para alternar a listagem detalhada entre: (1) Centros, (2) Pesquisadores & Clínicos, (3) Equipamentos & Serviços.
+   - Ao selecionar um Centro, abertura de um Drawer lateral ou Modal exibindo ficha completa: endereço, contatos, equipe vinculada (com link para Lattes/ORCID), lista de equipamentos (com status ANVISA e finalidade) e serviços prestados.

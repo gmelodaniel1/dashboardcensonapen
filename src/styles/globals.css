@@ -1,0 +1,141 @@
+@import 'tailwindcss' source(none);
+/* Só a UI tem classes. Varrer o projeto todo faz o Tailwind tomar trechos de regex/código do servidor por classes inválidas. */
+@source '../app';
+@source '../components';
+@source '../features';
+@source not '../**/*.test.{ts,tsx}';
+
+/* Tokens de design editorial (Design.md — estilo The Pudding / Nexo Jornal). */
+@theme {
+  --font-serif: var(--font-fraunces), Georgia, Cambria, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Paleta editorial canônica (Design.md + referência visual) */
+  --color-paper: #f7f8f7;
+  --color-paper-alt: #eff2f1;
+  --color-ink: #141c24;
+  --color-ink-muted: #5a6368;
+  --color-rule: #dde2e0;
+  --color-teal: #1b7f8c;
+  --color-teal-dark: #145e69;
+  --color-petrol: #1b7f8c;
+  --color-terracotta: #c85a32;
+  --color-map-empty: #e7eceb;
+
+  /* Pontos do mapa por perfil */
+  --color-dot-public: #1d2f5f;
+  --color-dot-private: #1b7f8c;
+  --color-dot-academic: #7a2e6d;
+
+  /* Aliases semânticos usados pelos componentes existentes */
+  --color-navy-950: #141c24;
+  --color-navy-800: #1b7f8c;
+  --color-cyan-500: #1b7f8c;
+  --color-surface: #f7f8f7;
+  --color-card: #ffffff;
+  --color-muted: #5a6368;
+  --color-border: #dde2e0;
+
+  --color-pillar-pesquisa: #1d2f5f;
+  --color-pillar-ensino: #7a2e6d;
+  --color-pillar-assistencia: #1b7f8c;
+  --color-pillar-extensao: #2d6a4f;
+  --color-pillar-inovacao: #c85a32;
+
+  /* Coroplético editorial sage-teal (sincronizado com src/features/map/geo/colors.ts). */
+  --color-choropleth-0: #e7eceb;
+  --color-choropleth-1: #d4e4e2;
+  --color-choropleth-2: #b2d2d0;
+  --color-choropleth-3: #7eb5b6;
+  --color-choropleth-4: #3e8b93;
+  --color-choropleth-5: #1a5e68;
+
+  --animate-sheet-in-right: sheet-in-right 0.25s ease-out;
+  --animate-sheet-out-right: sheet-out-right 0.2s ease-in;
+  --animate-sheet-in-left: sheet-in-left 0.25s ease-out;
+  --animate-sheet-out-left: sheet-out-left 0.2s ease-in;
+  --animate-overlay-in: overlay-in 0.2s ease-out;
+  --animate-overlay-out: overlay-out 0.2s ease-in;
+
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes sheet-out-right {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes sheet-out-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes overlay-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+/* Altura do header: a sidebar fixa (lg) gruda logo abaixo dele. */
+:root {
+  --header-height: 4.5rem;
+}
+
+html {
+  background: var(--color-surface);
+  color: var(--color-navy-950);
+}
+
+body {
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  /* Sem rolagem horizontal da página: tabelas e mapa rolam dentro do próprio container. */
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,51 @@
+================================================================================
+CONTEXTO DE DOMÍNIO: REDE NAPeN (NÚCLEO DE ASSISTÊNCIA E PESQUISA EM NEUROMODULAÇÃO)
+Site de referência: https://www.neuromodulation-net.com/
+================================================================================
+
+1. SOBRE A INSTITUIÇÃO
+Fundada em junho de 2018, a Rede NAPeN é uma organização intelectual composta por grupos do setor público e privado, pessoas físicas (pesquisadores e clínicos) e pessoas jurídicas (clínicas, laboratórios e centros de saúde), dedicada ao avanço da neuromodulação não invasiva no Brasil.
+A Rede estrutura-se em 4 grandes pilares:
+- PESQUISA: Ciência aberta, compartilhamento de experiências, monitoramento de eventos adversos e mega-análise de dados.
+- ENSINO: Capacitação, cursos, treinamentos práticos, simpósios e pós-graduação.
+- ASSISTÊNCIA: Facilitação do acesso público e privado à assistência com neuromodulação não invasiva e implementação de infraestrutura clínica.
+- INOVAÇÃO: Desenvolvimento de novos produtos, técnicas, equipamentos e protocolos clínicos.
+
+2. OBJETIVO DO SISTEMA (DASHBOARD DINÂMICO NAPeN)
+Construir uma plataforma web interativa e responsiva (Dashboard Nacional da Rede NAPeN) para mapear, filtrar, visualizar e conectar:
+a) Centros de Neuromodulação (Laboratórios Universitários/Públicos, Clínicas Privadas, Hospitais, Hubs de Inovação).
+b) Pesquisadores e Profissionais Habilitados (Fisioterapeutas, Médicos, Psicólogos, Fonoaudiólogos, Terapeutas Ocupacionais, Biomédicos/Neurocientistas, Engenheiros).
+c) Parque Tecnológico / Equipamentos disponíveis em cada centro.
+d) Serviços prestados (Assistência clínica SUS/Particular/Convênio, Pesquisa clínica/experimental com voluntários, Capacitação/Treinamento) e populações/condições atendidas.
+
+3. TAXONOMIA TÉCNICA DO DOMÍNIO (PARA FILTROS, CATEGORIZAÇÃO E MOCK DATA)
+- Modalidades de Estimulação Elétrica Transcraniana e Periférica:
+  * tDCS (ETCC - Estimulação Transcraniana por Corrente Contínua)
+  * HD-tDCS (High-Definition tDCS)
+  * tACS (Estimulação Transcraniana por Corrente Alternada)
+  * tRNS (Estimulação Transcraniana por Ruído Aleatório)
+  * taVNS / tVNS (Estimulação Transcutânea do Nervo Vago)
+  * tsDCS (Estimulação Transcutânea Espinhal por Corrente Contínua)
+  * FES (Estimulação Elétrica Funcional associada)
+
+- Modalidades de Estimulação Magnética e Outras:
+  * rTMS / EMTr (Estimulação Magnética Transcraniana Repetitiva)
+  * iTBS / cTBS (Theta Burst Stimulation)
+  * Navigated_TMS (TMS com Neuronavegação)
+  * LIFU / tFUS (Ultrassom Focalizado Transcraniano)
+  * Neurofeedback_EEG (Neurofeedback / EEG Quantitativo)
+  * fNIRS (Espectroscopia Funcional no Infravermelho Próximo)
+
+- Especialidades / Condições Clínicas e de Pesquisa:
+  * Reabilitação Neurofuncional (AVC, Lesão Medular, Doença de Parkinson, Esclerose Múltipla, TCE)
+  * Saúde Mental e Psiquiatria (Depressão Refratária, Ansiedade, TOC, Esquizofrenia, Dependência Química)
+  * Dor Crônica (Fibromialgia, Dor Neuropática, Migrânea)
+  * Neuropediatria (TEA, Paralisia Cerebral, TDAH)
+  * Distúrbios da Comunicação e Deglutição (Afasia, Disfagia)
+  * Cognição e Envelhecimento (Doença de Alzheimer, Declínio Cognitivo Leve)
+
+- Natureza Jurídica / Tipo de Centro:
+  * PUBLIC_ACADEMIC (Universidades Federais/Estaduais, Laboratórios de Pesquisa, Hospitais Universitários/SUS)
+  * PRIVATE_CLINIC (Clínicas Especializadas, Consultórios Privados)
+  * HOSPITAL (Hospitais Privados ou Filantrópicos)
+  * INNOVATION_HUB (Startups / NeuroTechs / Parcerias Público-Privadas)

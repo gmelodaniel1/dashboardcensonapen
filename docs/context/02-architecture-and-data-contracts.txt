@@ -1,0 +1,64 @@
+================================================================================
+ARQUITETURA E CONTRATOS DE DADOS BASE (ESCOPO: FRONTEND + BACKEND DE APLICAÇÃO)
+================================================================================
+(Documento original. A versão consolidada e revisada está em docs/SPEC.md.)
+
+1. RESTRIÇÃO CENTRAL DE ESCOPO E INTEGRAÇÃO FUTURA
+- ESCOPO ATUAL: Construir o Frontend completo do Dashboard e o Backend da Aplicação (rotas, motor de filtros cruzados, agregação de KPIs e entrega de dados) operando sobre um Repositório Mock em memória com dados realistas do Brasil.
+- FORA DO ESCOPO ATUAL: Modelagem física de banco de dados (SQL/NoSQL), migrations e pipelines de ingestão de dados (serão feitos em etapa futura por outra frente).
+- REGRA DE OURO (DESACOPLAMENTO): O Frontend e os Controladores/Serviços de aplicação NÃO podem depender de arquivos JSON estáticos importados diretamente na UI. Toda leitura e filtragem deve passar por uma interface de repositório/serviço (`INapenDataRepository`), permitindo substituir `MockNapenRepository` por um repositório real no futuro sem alterar o Frontend.
+
+2. PROPOSTA BASE DE STACK TECNOLÓGICA (PARA VALIDAÇÃO NO PLANNING)
+- Framework Fullstack: Next.js (App Router) com TypeScript estrito (`strict: true`).
+- Estilização e UI: Tailwind CSS + shadcn/ui + Lucide Icons.
+- Visualização Geográfica: React-Leaflet ou MapGL + GeoJSON das UFs do Brasil.
+- Gráficos: Recharts.
+- Estado de Filtros: Sincronizado via URL Search Params (`nuqs` ou nativo) para permitir links compartilháveis.
+- Validação de Contratos: Zod.
+- Testes (TDD): Vitest + React Testing Library.
+
+3. PROPOSTA BASE DE CONTRATOS DE DADOS (DTOs PARA REFINAMENTO NO PLANNING)
+
+export type MacroRegion = 'Norte' | 'Nordeste' | 'Centro-Oeste' | 'Sudeste' | 'Sul';
+export type CenterType = 'PUBLIC_ACADEMIC' | 'PRIVATE_CLINIC' | 'HOSPITAL' | 'INNOVATION_HUB';
+export type PillarType = 'PESQUISA' | 'ENSINO' | 'ASSISTENCIA' | 'INOVACAO';
+export type AccessType = 'SUS_GRATUITO' | 'PESQUISA_VOLUNTARIOS' | 'PARTICULAR' | 'CONVENIO';
+
+export type NeuromodulationModality =
+  | 'tDCS' | 'HD-tDCS' | 'tACS' | 'tRNS' | 'rTMS' | 'iTBS_cTBS' | 'Navigated_TMS'
+  | 'taVNS' | 'tsDCS' | 'FES' | 'LIFU_tFUS' | 'Neurofeedback_EEG' | 'fNIRS';
+
+export interface EquipmentDTO {
+  id: string; name: string; manufacturer: string; modality: NeuromodulationModality;
+  quantity: number; anvisaRegistered: boolean; purpose: ('CLINICAL' | 'RESEARCH')[];
+}
+
+export interface ResearcherOrProfessionalDTO {
+  id: string; fullName: string;
+  title: 'Graduado' | 'Especialista' | 'Mestre' | 'Doutor' | 'Pós-Doutor';
+  profession: 'Fisioterapeuta' | 'Médico' | 'Psicólogo' | 'Fonoaudiólogo' | 'Terapeuta Ocupacional' | 'Biomédico/Neurocientista' | 'Engenheiro';
+  roleInCenter: 'Coordenador' | 'Pesquisador' | 'Clínico Associado';
+  lattesUrl?: string; orcid?: string; specialties: string[]; centerIds: string[];
+}
+
+export interface ServiceOfferingDTO {
+  id: string; name: string; pillar: PillarType; targetConditions: string[];
+  modalitiesUsed: NeuromodulationModality[]; accessType: AccessType;
+}
+
+export interface NeuromodulationCenterDTO {
+  id: string; name: string; acronym?: string; institutionName: string; type: CenterType;
+  pillars: PillarType[];
+  location: { address: string; city: string; stateCode: string; macroRegion: MacroRegion;
+              coordinates: { lat: number; lng: number } };
+  contact: { email: string; phone?: string; website?: string; instagram?: string };
+  modalities: NeuromodulationModality[]; equipments: EquipmentDTO[];
+  professionals: ResearcherOrProfessionalDTO[]; services: ServiceOfferingDTO[];
+  isVerifiedMember: boolean; joinedYear: number;
+}
+
+export interface DashboardFilterParams {
+  searchQuery?: string; macroRegions?: MacroRegion[]; states?: string[];
+  centerTypes?: CenterType[]; pillars?: PillarType[]; modalities?: NeuromodulationModality[];
+  targetConditions?: string[]; accessTypes?: AccessType[]; professions?: string[];
+}
