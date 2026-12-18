@@ -24,7 +24,7 @@ export function ModalityRanking({ data }: { data: DashboardViewDTO['charts']['mo
   const isEmpty = bars.length === 0 || bars.every((b) => b.value === 0);
 
   return (
-    <ChartCard title={title} description="Serviços por técnica · Clique para filtrar">
+    <ChartCard title={title} description="Serviços por técnica">
       {isEmpty ? (
         <ChartEmpty />
       ) : (

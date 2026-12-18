@@ -26,7 +26,7 @@ export function PillarChart({ data }: { data: DashboardViewDTO['charts']['byPill
   const isEmpty = bars.every((b) => b.value === 0);
 
   return (
-    <ChartCard title={title} description="Atividades declaradas · Clique para filtrar">
+    <ChartCard title={title} description="Frentes de atuação declaradas">
       {isEmpty ? (
         <ChartEmpty />
       ) : (

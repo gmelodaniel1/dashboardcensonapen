@@ -4,13 +4,15 @@ import { ChevronRight } from 'lucide-react';
 
 import type { DashboardKpisDTO, RecentCenterDTO } from '@/domain/schemas/dtos';
 import { LEGAL_NATURE_LABELS, MODALITY_LABELS } from '@/domain/taxonomy/labels';
-import { formatDate, formatNumber, formatPercent, pluralize } from '@/lib/format';
+import { formatNumber, formatPercent, pluralize } from '@/lib/format';
 import { useCenterDrawer } from '@/lib/url-state';
 
 interface EditorialSummaryRailProps {
   kpis: DashboardKpisDTO;
   recentCenters: readonly RecentCenterDTO[];
 }
+
+const MAX_RECENT = 4;
 
 export function EditorialSummaryRail({ kpis, recentCenters }: EditorialSummaryRailProps) {
   const { open } = useCenterDrawer();
@@ -24,7 +26,7 @@ export function EditorialSummaryRail({ kpis, recentCenters }: EditorialSummaryRa
   const privateShare =
     centers.total > 0 ? (byLegalNature.PRIVADO + byLegalNature.MISTO) / centers.total : Number.NaN;
 
-  const hiddenByLgpd = Math.max(0, centers.total - centers.publicTotal);
+  const visibleRecent = recentCenters.slice(0, MAX_RECENT);
 
   return (
     <div className="flex flex-col gap-6">
@@ -38,12 +40,6 @@ export function EditorialSummaryRail({ kpis, recentCenters }: EditorialSummaryRa
               ? 'Serviço cadastrado no Censo'
               : 'Serviços cadastrados no Censo'}
           </p>
-          {hiddenByLgpd > 0 && (
-            <p className="mt-1 font-mono text-[11px] text-ink-muted">
-              {pluralize(centers.publicTotal, 'visível', 'visíveis')} no mapa ·{' '}
-              {pluralize(hiddenByLgpd, 'apenas agregado', 'apenas agregados')}
-            </p>
-          )}
         </div>
 
         <div>
@@ -87,21 +83,21 @@ export function EditorialSummaryRail({ kpis, recentCenters }: EditorialSummaryRa
           Últimos cadastros validados
         </h2>
 
-        {recentCenters.length === 0 ? (
+        {visibleRecent.length === 0 ? (
           <p className="mt-3 text-sm text-ink-muted">
             Nenhum serviço listado corresponde aos filtros atuais.
           </p>
         ) : (
           <ul className="mt-2 flex flex-col divide-y divide-border/60">
-            {recentCenters.map((item) => {
+            {visibleRecent.map((item) => {
               const title = item.acronym ? `${item.name} (${item.acronym})` : item.name;
               const modalities = item.modalities
                 .slice(0, 2)
                 .map((m) => MODALITY_LABELS[m]);
-              const locationLine = `${item.city}, ${item.stateCode} · ${LEGAL_NATURE_LABELS[item.legalNature]}`;
-              const detailLine = [
+              const metaLine = [
+                `${item.city}, ${item.stateCode}`,
+                LEGAL_NATURE_LABELS[item.legalNature],
                 ...(modalities.length > 0 ? [modalities.join(', ')] : []),
-                formatDate(item.updatedAt),
               ].join(' · ');
 
               return (
@@ -115,8 +111,7 @@ export function EditorialSummaryRail({ kpis, recentCenters }: EditorialSummaryRa
                       <span className="text-sm font-semibold text-ink transition-colors group-hover:text-teal">
                         {title}
                       </span>
-                      <span className="text-xs text-ink-muted">{locationLine}</span>
-                      <span className="font-mono text-[11px] text-ink-muted/90">{detailLine}</span>
+                      <span className="text-xs text-ink-muted">{metaLine}</span>
                     </span>
                     <ChevronRight
                       aria-hidden="true"

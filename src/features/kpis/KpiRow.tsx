@@ -9,33 +9,9 @@ import { KpiCard } from './KpiCard';
 export function KpiRow({ kpis }: { kpis: DashboardKpisDTO }) {
   const { centers, professionals, equipment, coverage } = kpis;
   const share = (count: number) => formatPercent(count / centers.total);
-  const privateCount = centers.total - centers.publicTotal;
 
   return (
-    <section aria-label="Indicadores" className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1 border-b border-border pb-3">
-        <p className="font-serif text-base text-ink lg:text-lg">
-          Atualmente{' '}
-          <strong className="font-mono font-semibold text-petrol">
-            {formatNumber(centers.total)}
-          </strong>{' '}
-          {centers.total === 1 ? 'serviço mapeado' : 'serviços mapeados'} em{' '}
-          <strong className="font-mono font-semibold text-petrol">
-            {formatNumber(coverage.states)}
-          </strong>{' '}
-          {coverage.states === 1 ? 'estado' : 'estados'} e{' '}
-          <strong className="font-mono font-semibold text-petrol">
-            {formatNumber(coverage.cities)}
-          </strong>{' '}
-          {coverage.cities === 1 ? 'município' : 'municípios'}.
-        </p>
-        {privateCount > 0 && (
-          <p className="font-mono text-xs text-ink-muted">
-            {pluralize(centers.publicTotal, 'com divulgação pública', 'com divulgação pública')} ·{' '}
-            {pluralize(privateCount, 'apenas nos totais agregados', 'apenas nos totais agregados')}
-          </p>
-        )}
-      </div>
+    <section aria-label="Indicadores">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard
           title="Serviços"

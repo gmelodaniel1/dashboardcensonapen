@@ -14,13 +14,7 @@ import {
   RegionSection,
   StaleSection,
 } from '@/features/dashboard/DashboardSections';
-import {
-  CardSkeleton,
-  EditorialRailSkeleton,
-  FilterBarSkeleton,
-  MapCanvasSkeleton,
-} from '@/features/dashboard/skeletons';
-import { ExportMenu } from '@/features/export/ExportMenu';
+import { CardSkeleton, EditorialRailSkeleton, FilterBarSkeleton, MapCanvasSkeleton } from '@/features/dashboard/skeletons';
 import { ActiveFiltersBar } from '@/features/filters/ActiveFiltersBar';
 import { AboutCensusSection } from '@/features/editorial/AboutCensusSection';
 import { MethodologySection } from '@/features/editorial/MethodologySection';
@@ -108,7 +102,7 @@ export default async function HomePage(props: { searchParams: Promise<SearchPara
             className="border-b border-border pt-2 pb-4"
           >
             <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-ink-muted uppercase">
-              Análise consolidada • III Censo NAPeN
+              III Censo • Rede NAPeN
             </p>
             <h1
               id="stats-title"
@@ -116,6 +110,9 @@ export default async function HomePage(props: { searchParams: Promise<SearchPara
             >
               Estatísticas da neuromodulação no Brasil
             </h1>
+            <p className="mt-1.5 text-xs text-ink-muted">
+              Clique em qualquer barra dos gráficos para filtrar o painel.
+            </p>
           </section>
           <Suspense fallback={<FilterBarSkeleton />}>
             <FilterBarSection view={view} />
@@ -135,7 +132,6 @@ export default async function HomePage(props: { searchParams: Promise<SearchPara
               view={view}
               content={{ tab: 'centers', data: resolvedDirectory }}
               servicesOnly
-              actions={<ExportMenu forceTab="centers" />}
             />
           </Suspense>
           <Suspense fallback={null}>

@@ -56,10 +56,12 @@ export function AppHeader({ nav, search, actions, statusLabel, formUrl }: AppHea
         {search && <div className="order-4 w-full md:order-none md:w-auto md:flex-1">{search}</div>}
 
         <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
-          <span className="hidden items-center gap-1.5 text-xs whitespace-nowrap text-ink-muted xl:inline-flex">
-            <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-            <span>{statusLabel ?? 'Atualizado em tempo real'}</span>
-          </span>
+          {statusLabel && (
+            <span className="hidden items-center gap-1.5 text-xs whitespace-nowrap text-ink-muted xl:inline-flex">
+              <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>{statusLabel}</span>
+            </span>
+          )}
           {actions}
           <a
             href={ctaHref}

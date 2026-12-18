@@ -17,6 +17,7 @@ import {
   CHOROPLETH_COLORS,
   DOT_COLORS,
   EDITORIAL_CHOROPLETH_COLORS,
+  EDITORIAL_MAP_COLORS,
   MAP_COLORS,
   textColorOn,
 } from './geo/colors';
@@ -132,6 +133,7 @@ export function BrazilLevel({
   };
 
   const activeState = active ? stateByUf.get(active) : undefined;
+  const activeItem = active ? items.find((item) => item.uf === active) : undefined;
 
   const onKey = (event: KeyboardEvent, uf: UF) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -160,7 +162,7 @@ export function BrazilLevel({
         {items.map(({ uf, value, band, d }) => {
           const palette = isEditorial ? EDITORIAL_CHOROPLETH_COLORS : CHOROPLETH_COLORS;
           const color = palette[band?.colorIndex ?? 0];
-          const isActive = active === uf;
+          const baseStroke = isEditorial ? EDITORIAL_MAP_COLORS.stroke : MAP_COLORS.stroke;
           return (
             <path
               key={uf}
@@ -170,8 +172,10 @@ export function BrazilLevel({
               aria-label={`${UF_LABELS[uf]}: ${metricPhrase(value, metric)}`}
               data-uf={uf}
               fill={color}
-              stroke={isActive ? MAP_COLORS.strokeActive : MAP_COLORS.stroke}
-              strokeWidth={isActive ? 2 : 1.5}
+              stroke={baseStroke}
+              strokeWidth={isEditorial ? 1 : 1.5}
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
               opacity={isDimmed(uf) ? MAP_COLORS.dimmedOpacity : 1}
               className="cursor-pointer outline-none focus-visible:stroke-navy-950"
               onPointerDown={(event) => {
@@ -200,6 +204,20 @@ export function BrazilLevel({
             </path>
           );
         })}
+
+        {/* Contorno da UF ativa desenhado por cima de todas as vizinhas para nunca ter bordas encobertas. */}
+        {activeItem && (
+          <path
+            d={activeItem.d}
+            fill="none"
+            stroke={isEditorial ? EDITORIAL_MAP_COLORS.strokeActive : MAP_COLORS.strokeActive}
+            strokeWidth={1.75}
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            pointerEvents="none"
+            aria-hidden="true"
+          />
+        )}
 
         {isEditorial ? (
           <>

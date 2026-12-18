@@ -52,7 +52,7 @@ function withUrl() {
 }
 
 describe('EditorialSummaryRail', () => {
-  it('exibe números tipográficos, nota LGPD quando há ocultos e proporções público/privado', () => {
+  it('exibe números tipográficos, cobertura e proporções público/privado sem nota técnica de LGPD', () => {
     const { wrapper } = withUrl();
     render(<EditorialSummaryRail kpis={kpisFixture()} recentCenters={recentFixture} />, {
       wrapper,
@@ -60,9 +60,7 @@ describe('EditorialSummaryRail', () => {
 
     expect(screen.getByText('120')).toBeInTheDocument();
     expect(screen.getByText('Serviços cadastrados no Censo')).toBeInTheDocument();
-    expect(
-      screen.getByText(/100 visíveis no mapa · 20 apenas agregados/i),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/apenas agregados/i)).toBeNull();
     expect(screen.getByText('14')).toBeInTheDocument();
     expect(screen.getByText(/estados com atendimento mapeado · 32 municípios/i)).toBeInTheDocument();
     expect(screen.getByText(/45%/)).toBeInTheDocument();
@@ -70,22 +68,31 @@ describe('EditorialSummaryRail', () => {
     expect(screen.getByText('340 aplicadores · 215 equipamentos')).toBeInTheDocument();
   });
 
-  it('lista os últimos cadastros validados e abre o drawer (?center=) ao clicar', async () => {
+  it('lista os últimos cadastros validados em 2 linhas (máx. 4) e abre o drawer (?center=) ao clicar', async () => {
     const user = userEvent.setup();
     const { wrapper, onUrlUpdate, lastParams } = withUrl();
-    render(<EditorialSummaryRail kpis={kpisFixture()} recentCenters={recentFixture} />, {
+    const baseItem = recentFixture[0];
+    if (!baseItem) throw new Error('missing recentFixture[0]');
+    const fiveItems = [
+      ...recentFixture,
+      { ...baseItem, id: 'c3', name: 'Serviço 3', acronym: undefined },
+      { ...baseItem, id: 'c4', name: 'Serviço 4', acronym: undefined },
+      { ...baseItem, id: 'c5', name: 'Serviço 5', acronym: undefined },
+    ];
+    render(<EditorialSummaryRail kpis={kpisFixture()} recentCenters={fiveItems} />, {
       wrapper,
     });
 
     expect(
       screen.getByRole('heading', { level: 2, name: /últimos cadastros validados/i }),
     ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /serviço 5/i })).toBeNull();
 
     const first = screen.getByRole('button', {
       name: /laboratório de neuromodulação e reabilitação \(lana\)/i,
     });
-    expect(first).toHaveTextContent('Recife, PE · Público');
-    expect(first).toHaveTextContent('ETCC / tDCS, EMT / rTMS · 15/12/2026');
+    expect(first).toHaveTextContent('Recife, PE · Público · ETCC / tDCS, EMT / rTMS');
+    expect(first).not.toHaveTextContent('15/12/2026');
 
     await user.click(first);
     await waitFor(() => expect(onUrlUpdate).toHaveBeenCalled());

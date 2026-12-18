@@ -26,7 +26,7 @@ export function AccessChart({ data }: { data: DashboardViewDTO['charts']['byAcce
   const isEmpty = bars.every((b) => b.value === 0);
 
   return (
-    <ChartCard title={title} description="Portas de entrada disponíveis · Clique para filtrar">
+    <ChartCard title={title} description="Formas de atendimento disponíveis">
       {isEmpty ? (
         <ChartEmpty />
       ) : (

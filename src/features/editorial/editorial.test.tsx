@@ -41,7 +41,7 @@ describe('AboutCensusSection', () => {
 });
 
 describe('MethodologySection', () => {
-  it('renderiza fluxo de coleta, conformidade LGPD e links de exportação CSV/JSON', async () => {
+  it('renderiza fluxo de coleta, conformidade LGPD e governança sem download público', async () => {
     const { container } = render(<MethodologySection />);
 
     expect(
@@ -49,27 +49,22 @@ describe('MethodologySection', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/deduplicação automática/i)).toBeInTheDocument();
     expect(screen.getByText(/privacidade e conformidade lgpd/i)).toBeInTheDocument();
-
-    const csv = screen.getByRole('link', { name: /baixar csv consolidado/i });
-    expect(csv).toHaveAttribute('href', '/api/v1/export?tab=centers&format=csv');
-    expect(csv).toHaveAttribute('download');
-
-    const json = screen.getByRole('link', { name: /baixar json/i });
-    expect(json).toHaveAttribute('href', '/api/v1/export?tab=centers&format=json');
-    expect(json).toHaveAttribute('download');
+    expect(
+      screen.getByRole('heading', { level: 2, name: /governança e propriedade dos dados/i }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /baixar/i })).toBeNull();
 
     await expectNoSeriousViolations(container);
   });
 });
 
 describe('EditorialFooter', () => {
-  it('exibe créditos da Rede NAPeN e link de download CSV consolidado', async () => {
+  it('exibe créditos da Rede NAPeN e proteção LGPD sem link de download', async () => {
     const { container } = render(<EditorialFooter />);
 
     expect(screen.getByText(/rede napen/i)).toBeInTheDocument();
-    const link = screen.getByRole('link', { name: /baixar dados consolidados \(csv\)/i });
-    expect(link).toHaveAttribute('href', '/api/v1/export?tab=centers&format=csv');
-    expect(link).toHaveAttribute('download');
+    expect(screen.getByText(/protegidos conforme a lgpd/i)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /baixar/i })).toBeNull();
 
     await expectNoSeriousViolations(container);
   });

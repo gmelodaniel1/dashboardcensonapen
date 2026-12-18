@@ -23,6 +23,7 @@ import {
   CHOROPLETH_COLORS,
   DOT_COLORS,
   EDITORIAL_CHOROPLETH_COLORS,
+  EDITORIAL_MAP_COLORS,
   MAP_COLORS,
 } from './geo/colors';
 import { createGeometry, meshFeatures } from './geo/projection';
@@ -83,6 +84,7 @@ function fitTransform(bounds: [[number, number], [number, number]]): ZoomTransfo
 interface MunicipalityPathProps {
   shape: MunicipalityShape;
   fill: string;
+  stroke: string;
   label: string;
   hasCenters: boolean;
   /** Hover/foco: mostra o cartão (a menos que um cartão esteja fixado). */
@@ -95,6 +97,7 @@ interface MunicipalityPathProps {
 const MunicipalityPath = memo(function MunicipalityPath({
   shape,
   fill,
+  stroke,
   label,
   hasCenters,
   onActivate,
@@ -109,10 +112,11 @@ const MunicipalityPath = memo(function MunicipalityPath({
       tabIndex={hasCenters ? 0 : -1}
       aria-label={label}
       fill={fill}
-      stroke={MAP_COLORS.stroke}
-      strokeWidth={0.5}
+      stroke={stroke}
+      strokeWidth={0.6}
+      strokeLinejoin="round"
       vectorEffect="non-scaling-stroke"
-      className="outline-none hover:stroke-navy-950 focus-visible:stroke-navy-950"
+      className="outline-none focus-visible:stroke-navy-950"
       onMouseEnter={() => onActivate(shape.cod)}
       onFocus={() => onActivate(shape.cod)}
       onClick={() => onPin(shape.cod)}
@@ -165,6 +169,10 @@ export function StateLevel({
   );
   const { path, projection } = useMemo(() => createGeometry(ufFeatures, MAP_BOX), [ufFeatures]);
 
+  const focusedUfOutline = useMemo(() => {
+    const feature = ufFeatures.find((f) => f.properties.sigla === focus.uf);
+    return feature ? (path(feature as never) ?? '') : '';
+  }, [ufFeatures, path, focus.uf]);
   const otherStates = useMemo(
     () =>
       ufFeatures
@@ -309,10 +317,11 @@ export function StateLevel({
                 d={d}
                 data-dimmed-uf={uf}
                 fill={palette[0]}
-                stroke={MAP_COLORS.stroke}
-                strokeWidth={1}
+                stroke={isEditorial ? EDITORIAL_MAP_COLORS.stroke : MAP_COLORS.stroke}
+                strokeWidth={0.8}
+                strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
-                opacity={isEditorial ? 0.45 : MAP_COLORS.dimmedOpacity}
+                opacity={isEditorial ? 0.35 : MAP_COLORS.dimmedOpacity}
                 pointerEvents="none"
               />
             ))}
@@ -323,7 +332,10 @@ export function StateLevel({
                 <MunicipalityPath
                   key={shape.cod}
                   shape={shape}
-                  fill={isEditorial && !band ? '#DFE7E5' : palette[band?.colorIndex ?? 0]}
+                  fill={isEditorial && !band ? '#E8EEEC' : palette[band?.colorIndex ?? 0]}
+                  stroke={
+                    isEditorial ? EDITORIAL_MAP_COLORS.strokeMunicipality : MAP_COLORS.stroke
+                  }
                   label={
                     data
                       ? `${shape.name}: ${metricPhrase(metricValue(data, metric), metric)}`
@@ -335,6 +347,30 @@ export function StateLevel({
                 />
               );
             })}
+            {isEditorial && focusedUfOutline !== '' && (
+              <path
+                d={focusedUfOutline}
+                fill="none"
+                stroke={EDITORIAL_MAP_COLORS.stroke}
+                strokeWidth={1.25}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                pointerEvents="none"
+                aria-hidden="true"
+              />
+            )}
+            {activeShape && (
+              <path
+                d={activeShape.d}
+                fill="none"
+                stroke={MAP_COLORS.strokeActive}
+                strokeWidth={1.5}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                pointerEvents="none"
+                aria-hidden="true"
+              />
+            )}
             <CenterDots
               markers={stateMarkers}
               projection={projection}

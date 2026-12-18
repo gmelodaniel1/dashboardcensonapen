@@ -1,11 +1,9 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { withNuqsTestingAdapter } from 'nuqs/adapters/testing';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import type { CenterSummaryDTO } from '@/domain/schemas/dtos';
-import { ExportMenu } from '@/features/export/ExportMenu';
 
 import { DirectoryPanel } from './DirectoryPanel';
 
@@ -28,8 +26,7 @@ const sampleCenter: CenterSummaryDTO = {
 };
 
 describe('DirectoryPanel · modo servicesOnly (aba Estatísticas)', () => {
-  it('renderiza somente serviços públicos, oculta abas antigas e integra exportação de centros', async () => {
-    const user = userEvent.setup();
+  it('renderiza somente serviços listados, oculta abas antigas e não exibe exportação pública', async () => {
     const wrapper = withNuqsTestingAdapter({ searchParams: '', hasMemory: true });
 
     const { container } = render(
@@ -38,7 +35,6 @@ describe('DirectoryPanel · modo servicesOnly (aba Estatísticas)', () => {
         data={{ items: [sampleCenter], page: 1, pageSize: 20, total: 1, totalPages: 1 }}
         counts={{ centers: 1, professionals: 0, equipments: 0 }}
         servicesOnly
-        actions={<ExportMenu forceTab="centers" />}
       />,
       { wrapper },
     );
@@ -49,10 +45,7 @@ describe('DirectoryPanel · modo servicesOnly (aba Estatísticas)', () => {
     expect(screen.getByText(/1 serviço com divulgação autorizada/i)).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: /pesquisadores/i })).toBeNull();
     expect(screen.queryByRole('tab', { name: /equipamentos/i })).toBeNull();
-
-    await user.click(screen.getByRole('button', { name: /exportar/i }));
-    const csvLink = await screen.findByRole('menuitem', { name: /csv \(serviços listados\)/i });
-    expect(csvLink).toHaveAttribute('href', '/api/v1/export?tab=centers&format=csv');
+    expect(screen.queryByRole('button', { name: /exportar/i })).toBeNull();
 
     const results = await axe(container, {
       rules: { region: { enabled: false }, 'color-contrast': { enabled: false } },

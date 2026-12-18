@@ -58,7 +58,6 @@ export function RegionChart({ byRegion, byState }: RegionChartProps) {
   return (
     <ChartCard
       title={title}
-      description="Clique em uma barra para filtrar"
       actions={
         <div className="flex gap-1" role="group" aria-label="Agrupar por">
           {tab('region', 'Região')}

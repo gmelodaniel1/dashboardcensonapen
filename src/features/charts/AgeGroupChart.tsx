@@ -28,7 +28,7 @@ export function AgeGroupChart({
   const isEmpty = bars.length === 0 || bars.every((b) => b.value === 0);
 
   return (
-    <ChartCard title={title} description="Público atendido · Clique para filtrar">
+    <ChartCard title={title} description="Públicos atendidos pelos serviços">
       {isEmpty ? (
         <ChartEmpty />
       ) : (

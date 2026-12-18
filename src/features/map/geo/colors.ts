@@ -37,6 +37,13 @@ export const MAP_COLORS = {
   dimmedOpacity: 0.25,
 } as const;
 
+export const EDITORIAL_MAP_COLORS = {
+  /** Contorno cartográfico sutil para que todos os estados (inclusive claros/litorâneos) tenham silhueta nítida sobre #F7F8F7. */
+  stroke: '#94A9AC',
+  strokeMunicipality: '#B6C7C9',
+  strokeActive: '#141C24',
+} as const;
+
 export const DOT_COLORS = {
   public: '#1D2F5F',
   private: '#1B7F8C',

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { InMemorySnapshotCache } from '../../../../test/fakes/InMemorySnapshotCache';
 import { SwitchableRepository } from '../../../../test/fakes/SwitchableRepository';
@@ -49,8 +49,12 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 const url = (path: string) => `http://localhost/api/v1${path}`;
-const req = (path: string) => new Request(url(path));
+const req = (path: string, headers?: HeadersInit) => new Request(url(path), { headers });
 const body = async (res: Response) => (await res.json()) as Record<string, unknown>;
 
 describe('GET /dashboard', () => {
@@ -144,9 +148,25 @@ describe('GET /taxonomy', () => {
   });
 });
 
-describe('GET /export', () => {
-  it('tab=centers&format=csv → 200, CSV e Content-Disposition: attachment', async () => {
-    const res = await getExport(req('/export?tab=centers&format=csv'));
+describe('GET /export (restrito via NAPEN_ADMIN_TOKEN)', () => {
+  const ADMIN_TOKEN = 'token-export-teste';
+  const authHeaders = { Authorization: `Bearer ${ADMIN_TOKEN}` };
+
+  it('sem NAPEN_ADMIN_TOKEN configurado → 404; sem autorização → 401', async () => {
+    vi.stubEnv('NAPEN_ADMIN_TOKEN', '');
+    expect((await getExport(req('/export?tab=centers&format=csv'))).status).toBe(404);
+
+    vi.stubEnv('NAPEN_ADMIN_TOKEN', ADMIN_TOKEN);
+    expect((await getExport(req('/export?tab=centers&format=csv'))).status).toBe(401);
+    expect(
+      (await getExport(req('/export?tab=centers&format=csv', { Authorization: 'Bearer errado' })))
+        .status,
+    ).toBe(401);
+  });
+
+  it('tab=centers&format=csv com token admin → 200, CSV e Content-Disposition: attachment', async () => {
+    vi.stubEnv('NAPEN_ADMIN_TOKEN', ADMIN_TOKEN);
+    const res = await getExport(req('/export?tab=centers&format=csv', authHeaders));
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('text/csv; charset=utf-8');
     expect(res.headers.get('content-disposition')).toBe(
@@ -159,8 +179,11 @@ describe('GET /export', () => {
     expect(new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes)).toContain('﻿ID;Nome;');
   });
 
-  it('exporta com os filtros e em JSON', async () => {
-    const res = await getExport(req('/export?tab=professionals&format=json&q=silva'));
+  it('exporta com os filtros e em JSON com token admin', async () => {
+    vi.stubEnv('NAPEN_ADMIN_TOKEN', ADMIN_TOKEN);
+    const res = await getExport(
+      req('/export?tab=professionals&format=json&q=silva', authHeaders),
+    );
     expect(res.headers.get('content-type')).toBe('application/json; charset=utf-8');
     const envelope = (await res.json()) as { total: number; filters: { q: string } };
     expect(envelope.total).toBe(2);
@@ -168,19 +191,22 @@ describe('GET /export', () => {
   });
 
   it('sem tab/format usa os padrões (centers, csv)', async () => {
-    const res = await getExport(req('/export'));
+    vi.stubEnv('NAPEN_ADMIN_TOKEN', ADMIN_TOKEN);
+    const res = await getExport(req('/export', authHeaders));
     expect(res.status).toBe(200);
     expect(res.headers.get('content-disposition')).toContain('napen-centers-');
   });
 
   it('format=xml → 400 BAD_REQUEST', async () => {
-    const res = await getExport(req('/export?tab=centers&format=xml'));
+    vi.stubEnv('NAPEN_ADMIN_TOKEN', ADMIN_TOKEN);
+    const res = await getExport(req('/export?tab=centers&format=xml', authHeaders));
     expect(res.status).toBe(400);
     expect((await body(res)).error).toMatchObject({ code: 'BAD_REQUEST' });
   });
 
   it('tab inválida → 400 BAD_REQUEST', async () => {
-    const res = await getExport(req('/export?tab=usuarios&format=csv'));
+    vi.stubEnv('NAPEN_ADMIN_TOKEN', ADMIN_TOKEN);
+    const res = await getExport(req('/export?tab=usuarios&format=csv', authHeaders));
     expect(res.status).toBe(400);
     expect((await body(res)).error).toMatchObject({ code: 'BAD_REQUEST' });
   });

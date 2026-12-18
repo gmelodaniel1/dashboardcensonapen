@@ -97,7 +97,7 @@ describe('HeaderNav', () => {
 describe('EditorialHero', () => {
   it('renderiza kicker e título principal H1', () => {
     render(<EditorialHero />);
-    expect(screen.getByText(/mapeamento colaborativo nacional • rede napen/i)).toBeInTheDocument();
+    expect(screen.getByText(/iii censo • rede napen/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 1, name: /onde está a neuromodulação no brasil\?/i }),
     ).toBeInTheDocument();

@@ -27,7 +27,7 @@ export function ConditionChart({
   const isEmpty = bars.length === 0 || bars.every((b) => b.value === 0);
 
   return (
-    <ChartCard title={title} description="Top condições por serviço · Clique para filtrar">
+    <ChartCard title={title} description="Principais indicações declaradas">
       {isEmpty ? (
         <ChartEmpty />
       ) : (

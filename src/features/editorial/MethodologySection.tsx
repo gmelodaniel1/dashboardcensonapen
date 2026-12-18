@@ -1,5 +1,3 @@
-import { Download } from 'lucide-react';
-
 const PIPELINE_STEPS = [
   {
     step: '01',
@@ -90,34 +88,21 @@ export function MethodologySection() {
       </section>
 
       <section
-        aria-labelledby="methodology-export-heading"
+        aria-labelledby="methodology-governance-heading"
         className="flex flex-col gap-3 border-t border-border pt-6"
       >
-        <h2 id="methodology-export-heading" className="font-serif text-xl font-semibold text-ink">
-          Dados abertos e exportação
+        <h2
+          id="methodology-governance-heading"
+          className="font-serif text-xl font-semibold text-ink"
+        >
+          Governança e propriedade dos dados
         </h2>
         <p className="text-sm leading-relaxed text-ink-muted">
-          Os arquivos abaixo incluem apenas os serviços com divulgação pública autorizada e estão
-          disponíveis em formato aberto:
+          A base consolidada do III Censo é propriedade institucional da Rede NAPeN. Para resguardar
+          as equipes participantes, o download integral da base não é disponibilizado
+          publicamente; solicitações institucionais ou científicas podem ser encaminhadas
+          diretamente à coordenação da Rede NAPeN.
         </p>
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <a
-            href="/api/v1/export?tab=centers&format=csv"
-            download
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-teal/50 hover:bg-paper-alt/60"
-          >
-            <Download className="size-3.5 text-teal" aria-hidden="true" />
-            Baixar CSV consolidado
-          </a>
-          <a
-            href="/api/v1/export?tab=centers&format=json"
-            download
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-teal/50 hover:bg-paper-alt/60"
-          >
-            <Download className="size-3.5 text-teal" aria-hidden="true" />
-            Baixar JSON
-          </a>
-        </div>
       </section>
     </article>
   );

@@ -30,7 +30,7 @@ export function ProfessionChart({
   return (
     <ChartCard
       title={title}
-      description="Serviços com cada categoria profissional · Clique para filtrar"
+      description="Categorias presentes nas equipes"
     >
       {isEmpty ? (
         <ChartEmpty />
